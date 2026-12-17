@@ -18,6 +18,37 @@ I build systems that put language models to work on real tasks, and I spent a ye
 
 ## Selected work
 
+### Multi-agent MCP: my B.Sc. thesis
+
+<a href="https://github.com/kotsarakos/multi-agent-mcp">
+  <img src="assets/thesis.svg" width="100%" alt="Thesis architecture: the Planner turns a query into a task graph; Retrieval picks an MCP server, the Executor runs a ReAct loop, the Answer agent packages results and the Verifier passes or fails each step, sending failures back to the Planner to replan">
+</a>
+
+*Development of a Multi-Agent System for Efficient Retrieval-Augmented Generation in Generative AI Systems*, Harokopio University of Athens, graded **10/10**.
+
+Instead of one model with every tool stuffed into its prompt, five specialised agents work over one shared state and reach tools through the Model Context Protocol:
+
+- **Planner** turns the query into a graph of tasks. Tasks in a step run in parallel; later steps build on the verified results of earlier ones.
+- **Retrieval** picks the right MCP server for each task, out of 29, and skips servers that already failed it.
+- **Executor** runs a ReAct loop (thought, tool call, observation) and blocks repeated calls, so it can't spin forever.
+- **Answer** packages the raw tool output so it can be checked.
+- **Verifier** passes the step, fails it so the Planner replans with the failure history, or rules the query impossible, which gets an honest "could not find it" instead of a guess.
+
+**Benchmarked head-to-head** against the official [MCP-Bench](https://github.com/Accenture/mcp-bench) runner on the same 104 tasks with the same judge: ahead on 3 of 4 models, with the clearest gain in schema understanding, where the Executor and Verifier catch malformed tool calls before they count.
+
+| Model | This system | Official runner |
+|---|---:|---:|
+| `gemma-4-31b-it` | **0.657** | 0.647 |
+| `qwen3.5-9b` | **0.588** | 0.586 |
+| `llama-3.3-70b-instruct` | **0.545** | 0.538 |
+| `gemma-3-12b-it` | 0.496 | **0.508** |
+
+<sub><b>LangGraph</b> · <b>Model Context Protocol</b> · <b>ReAct</b> · Python · MCP-Bench</sub>
+
+[Source code](https://github.com/kotsarakos/multi-agent-mcp) · [Read the thesis](https://estia.hua.gr/handle/123456789/22490)
+
+<br>
+
 ### Gridwise: a data studio whose AI shows its work
 
 <a href="https://github.com/kotsarakos/gridwise-data-studio">
@@ -31,18 +62,6 @@ Its assistant, **Ask Wise**, is built to be checked rather than trusted. The mod
 <sub><b>FastAPI</b> · <b>SQLite</b> · <b>React 19</b> · <b>TypeScript</b> · <b>OpenAI-compatible tool calling</b> · <b>Docker</b> · 200+ tests in CI</sub>
 
 [Repository](https://github.com/kotsarakos/gridwise-data-studio) · [Releases](https://github.com/kotsarakos/gridwise-data-studio/releases)
-
-<br>
-
-### A five-agent framework for retrieval-augmented generation
-
-<img src="assets/thesis.svg" width="100%" alt="Thesis architecture: Planner, Retrieval, Executor, Answer and Verifier agents working over a shared state, built with LangGraph and the Model Context Protocol">
-
-My B.Sc. thesis at Harokopio University of Athens, *Development of a Multi-Agent System for Efficient Retrieval-Augmented Generation in Generative AI Systems*, puts five specialised agents behind a shared state: a Planner that decomposes the query, a Retrieval agent, an Executor, an Answer agent and a Verifier that checks the result before it is returned. A hard question gets broken apart rather than stuffed into one prompt and hoped over.
-
-<sub><b>LangGraph</b> · <b>Model Context Protocol</b> · Python · graded 10/10</sub>
-
-[Read the thesis](https://estia.hua.gr/handle/123456789/22490) · [Source code](https://github.com/kotsarakos/multi-agent-mcp)
 
 <br>
 
