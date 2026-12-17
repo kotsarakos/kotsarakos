@@ -21,14 +21,14 @@ I build systems that put language models to work on real tasks, and I spent a ye
 ### Multi-agent MCP: my B.Sc. thesis
 
 <a href="https://github.com/kotsarakos/multi-agent-mcp">
-  <img src="assets/thesis.svg" width="100%" alt="Thesis architecture: the Planner turns a query into a task graph; Retrieval picks an MCP server, the Executor runs a ReAct loop, the Answer agent packages results and the Verifier passes or fails each step, sending failures back to the Planner to replan">
+  <img src="assets/thesis.svg" width="100%" alt="Thesis architecture: the user's question goes to the Planner, which reasons and plans a task graph. Retrieval picks one of 29 MCP servers, the Executor runs a think, tool call, observe loop, the Answer agent packages results and the Verifier returns pass, fail or impossible to the Planner, which replans on failure and finally writes the answer">
 </a>
 
 *Development of a Multi-Agent System for Efficient Retrieval-Augmented Generation in Generative AI Systems*, Harokopio University of Athens, graded **10/10**.
 
 Instead of one model with every tool stuffed into its prompt, five specialised agents work over one shared state and reach tools through the Model Context Protocol:
 
-- **Planner** turns the query into a graph of tasks. Tasks in a step run in parallel; later steps build on the verified results of earlier ones.
+- **Planner** sits at the centre of the loop. It turns the query into a graph of tasks (tasks in a step run in parallel; later steps build on verified earlier ones), reasons through steps that need no tools itself, and writes the final answer once every step has passed.
 - **Retrieval** picks the right MCP server for each task, out of 29, and skips servers that already failed it.
 - **Executor** runs a ReAct loop (thought, tool call, observation) and blocks repeated calls, so it can't spin forever.
 - **Answer** packages the raw tool output so it can be checked.
